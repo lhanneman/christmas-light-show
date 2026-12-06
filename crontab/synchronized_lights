@@ -1,20 +1,44 @@
-# Licensed under the BSD license.  See full license in LICENSE file.
-# http://www.lightshowpi.org/
-#
-# Install these commands in the root user's crontab (i.e. sudo crontab -e)
-#
-# Make sure your system time zone is setup correctly. /var/log/syslog time
-# stamps should match date command, if not reconfigure system time and reboot:
-# sudo dpkg-reconfigure tzdata
-# reboot
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
 
-#set enviroment variable
-# you might need to adjust the path if you did not install
-# lightshowpi to the default directory
-SYNCHRONIZED_LIGHTS_HOME=/home/pi/lightshowpi
-﻿
-# Start playing back songs and checking sms message at 6:30pm
-30 18 * * * $SYNCHRONIZED_LIGHTS_HOME/bin/start_music_and_lights >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.play 2>&1 &
+# set var for path to LSP:
+SYNCHRONIZED_LIGHTS_HOME = /home/pi/lightshowpi
 
-# Turn off the lights / sms at 10:15pm
-15 22 * * * $SYNCHRONIZED_LIGHTS_HOME/bin/stop_music_and_lights >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.stop 2>&1 &
+# turn on lights at 4:30PM:
+30 16 * * * python $SYNCHRONIZED_LIGHTS_HOME/py/hardware_controller.py --state=on >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.play 2>&1 &
+
+# turn off lights at 5:14PM:
+#14 17 * * * python $SYNCHRONIZED_LIGHTS_HOME/py/hardware_controller.py --state=off >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.stop 2>&1 &
+
+# start playlist with lightshow at 5:15PM:
+#15 17 * * * $SYNCHRONIZED_LIGHTS_HOME/bin/start_music_and_lights --config=xmas.cfg >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.play 2>&1 &
+
+# turn off lightshow at 10PM:
+#0 22 * * * $SYNCHRONIZED_LIGHTS_HOME/bin/stop_music_and_lights >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.play 2>&1 & 
+
+# turn on lights at 10:02PM:
+#02 22 * * * python $SYNCHRONIZED_LIGHTS_HOME/py/hardware_controller.py --state=on >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.play 2>&1 &
+
+# turn off lights at 11:59PM:
+59 23 * * * python $SYNCHRONIZED_LIGHTS_HOME/py/hardware_controller.py --state=off >> $SYNCHRONIZED_LIGHTS_HOME/logs/music_and_lights.stop 2>&1 &
